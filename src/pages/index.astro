@@ -1,11 +1,273 @@
 ---
-import Welcome from '../components/Welcome.astro';
+// src/pages/index.astro
 import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import { Icon } from 'astro-icon/components';
+import { Image } from 'astro:assets';
+import profileImage from '../assets/profile.png';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// Obtener proyectos destacados
+const projects = await getCollection('projects');
+const featuredProjects = projects.filter(project => project.data.featured).slice(0, 6);
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Wirideveloper - Portfolio">
+	<main class="min-h-screen">
+		<!-- Hero Section -->
+		<section class="relative py-20 px-4 text-center">
+			<div class="max-w-4xl mx-auto">
+				<div class="mb-8">
+					<div class="w-32 h-32 md:w-40 md:h-40 mx-auto mb-6 rounded-full overflow-hidden ring-4 ring-primary-500/30 hover:ring-primary-500/50 transition-all duration-300 hover:scale-105">
+						<Image 
+							src={profileImage} 
+							alt="Wirideveloper - Martin Mora Ramirez" 
+							class="w-full h-full object-cover"
+							width={160}
+							height={160}
+						/>
+					</div>
+					<h1 class="text-5xl md:text-7xl font-extrabold mb-4 bg-gradient-to-r from-primary-400 to-accent-500 bg-clip-text text-transparent">
+						Wirideveloper
+					</h1>
+					<p class="text-xl md:text-2xl text-gray-300 mb-6">
+						Desarrollador FullStack & DevOps
+					</p>
+					<p class="text-lg text-gray-400 max-w-2xl mx-auto">
+						Especializado en desarrollo de aplicaciones web, móviles y sistemas de automatización con más de 3 años de experiencia en tecnologías modernas.
+					</p>
+				</div>
+				
+				<div class="flex flex-wrap justify-center gap-4 mb-12">
+					<a href="#proyectos" class="px-6 py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-lg transition-colors flex items-center gap-2">
+						<Icon name="simple-icons:files" class="w-5 h-5" />
+						Ver Proyectos
+					</a>
+					<a href="#contacto" class="px-6 py-3 border border-primary-500 hover:border-primary-400 text-gray-300 hover:text-white rounded-lg transition-colors flex items-center gap-2">
+						<Icon name="simple-icons:gmail" class="w-5 h-5" />
+						Contactar
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- Sobre Mí Section -->
+		<section class="py-16 px-4 bg-gray-900/50">
+			<div class="max-w-6xl mx-auto">
+				<h2 class="text-4xl font-bold text-center mb-12 text-white">Sobre Mí</h2>
+				<div class="grid md:grid-cols-2 gap-12 items-center">
+					<div>
+						<h3 class="text-2xl font-semibold mb-6 text-primary-400">Mi Experiencia</h3>
+						<p class="text-gray-300 mb-6 leading-relaxed">
+							Soy un desarrollador apasionado con experiencia sólida en el desarrollo de aplicaciones web y móviles. 
+							Me especializo en crear soluciones robustas y escalables utilizando las tecnologías más modernas del mercado.
+						</p>
+						<p class="text-gray-300 mb-6 leading-relaxed">
+							Mi enfoque se centra en la automatización de procesos, la implementación de DevOps y el desarrollo 
+							de sistemas que realmente impacten en la eficiencia de las organizaciones.
+						</p>
+					</div>
+					<div class="grid grid-cols-2 gap-4">
+						<div class="bg-gray-800 p-4 rounded-lg text-center hover:bg-gray-700 transition-colors">
+							<div class="text-3xl font-bold text-primary-400 mb-2">3+</div>
+							<div class="text-gray-300">Años de Experiencia</div>
+						</div>
+						<div class="bg-gray-800 p-4 rounded-lg text-center hover:bg-gray-700 transition-colors">
+							<div class="text-3xl font-bold text-accent-400 mb-2">15+</div>
+							<div class="text-gray-300">Tecnologías</div>
+						</div>
+						<div class="bg-gray-800 p-4 rounded-lg text-center hover:bg-gray-700 transition-colors">
+							<div class="text-3xl font-bold text-success-500 mb-2">10+</div>
+							<div class="text-gray-300">Proyectos Completados</div>
+						</div>
+						<div class="bg-gray-800 p-4 rounded-lg text-center hover:bg-gray-700 transition-colors">
+							<div class="text-3xl font-bold text-primary-300 mb-2">100%</div>
+							<div class="text-gray-300">Automatización</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Tecnologías Section -->
+		<section class="py-16 px-4">
+			<div class="max-w-6xl mx-auto">
+				<h2 class="text-4xl font-bold text-center mb-12 text-white">Tecnologías</h2>
+				<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+					{[
+						{ name: 'Angular', icon: 'simple-icons:angular', category: 'Frontend', color: 'text-red-500' },
+						{ name: 'Astro', icon: 'simple-icons:astro', category: 'Frontend', color: 'text-orange-500' },
+						{ name: 'Node.js', icon: 'simple-icons:nodedotjs', category: 'Backend', color: 'text-green-500' },
+						{ name: 'Express', icon: 'simple-icons:express', category: 'Backend', color: 'text-gray-300' },
+						{ name: 'Next.js', icon: 'simple-icons:nextdotjs', category: 'Frontend', color: 'text-white' },
+						{ name: 'Java', icon: 'simple-icons:openjdk', category: 'Backend', color: 'text-orange-600' },
+						{ name: 'Spring Boot', icon: 'simple-icons:springboot', category: 'Backend', color: 'text-green-500' },
+						{ name: 'Python', icon: 'simple-icons:python', category: 'Backend', color: 'text-primary-400' },
+						{ name: 'FastAPI', icon: 'simple-icons:fastapi', category: 'Backend', color: 'text-accent-400' },
+						{ name: 'Linux', icon: 'simple-icons:linux', category: 'DevOps', color: 'text-yellow-400' },
+						{ name: 'AlmaLinux', icon: 'simple-icons:almalinux', category: 'DevOps', color: 'text-primary-400' },
+						{ name: 'Ubuntu', icon: 'simple-icons:ubuntu', category: 'DevOps', color: 'text-orange-500' },
+						{ name: 'Docker', icon: 'simple-icons:docker', category: 'DevOps', color: 'text-primary-500' },
+						{ name: 'Kubernetes', icon: 'simple-icons:kubernetes', category: 'DevOps', color: 'text-primary-600' },
+						{ name: 'Bash', icon: 'simple-icons:gnubash', category: 'Scripting', color: 'text-gray-300' },
+						{ name: 'MongoDB', icon: 'simple-icons:mongodb', category: 'Database', color: 'text-green-500' },
+						{ name: 'PostgreSQL', icon: 'simple-icons:postgresql', category: 'Database', color: 'text-primary-500' }
+					].map(tech => (
+						<div class="bg-gray-800 p-4 rounded-lg text-center hover:bg-gray-700 transition-all duration-300 group">
+							<div class="mb-3 group-hover:scale-110 transition-transform duration-300">
+								<Icon name={tech.icon} class={`w-8 h-8 mx-auto ${tech.color}`} />
+							</div>
+							<div class="text-white font-medium text-sm">{tech.name}</div>
+							<div class="text-xs text-gray-400">{tech.category}</div>
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<!-- Proyectos Destacados Section -->
+		<section id="proyectos" class="py-16 px-4 bg-gray-900/50">
+			<div class="max-w-6xl mx-auto">
+				<h2 class="text-4xl font-bold text-center mb-12 text-white">Proyectos Destacados</h2>
+				<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+					{featuredProjects.map(project => (
+						<div class="bg-gray-800 rounded-lg overflow-hidden hover:bg-gray-700 transition-all duration-300 border border-gray-700 hover:border-primary-500/50">
+							<div class="p-6">
+								<div class="flex items-center justify-between mb-4">
+									<h3 class="text-xl font-semibold text-white">{project.data.title}</h3>
+									<span class={`px-2 py-1 rounded text-xs ${
+										project.data.status === 'completed' ? 'bg-success-500' : 
+										project.data.status === 'in-progress' ? 'bg-warm-500' : 'bg-gray-600'
+									} text-white`}>
+										{project.data.status === 'completed' ? 'Completado' : 
+										 project.data.status === 'in-progress' ? 'En Progreso' : 'Planificado'}
+									</span>
+								</div>
+								<p class="text-gray-300 mb-4 text-sm">{project.data.description}</p>
+								<div class="flex flex-wrap gap-2 mb-4">
+									{project.data.technologies.slice(0, 4).map(tech => (
+										<span class="px-2 py-1 bg-primary-600 text-white text-xs rounded">{tech}</span>
+									))}
+									{project.data.technologies.length > 4 && (
+										<span class="px-2 py-1 bg-gray-600 text-white text-xs rounded">
+											+{project.data.technologies.length - 4} más
+										</span>
+									)}
+								</div>
+								<div class="flex justify-between items-center">
+									<span class="text-sm text-gray-400">
+										{new Date(project.data.startDate).toLocaleDateString('es-ES', { 
+											year: 'numeric', 
+											month: 'short' 
+										})}
+									</span>
+									<span class={`px-2 py-1 rounded text-xs ${
+										project.data.difficulty === 'advanced' ? 'bg-red-600' : 
+										project.data.difficulty === 'intermediate' ? 'bg-warm-500' : 'bg-success-500'
+									} text-white`}>
+										{project.data.difficulty === 'advanced' ? 'Avanzado' : 
+										 project.data.difficulty === 'intermediate' ? 'Intermedio' : 'Principiante'}
+									</span>
+								</div>
+							</div>
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<!-- Especialidades Section -->
+		<section class="py-16 px-4">
+			<div class="max-w-6xl mx-auto">
+				<h2 class="text-4xl font-bold text-center mb-12 text-white">Especialidades</h2>
+				<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+					<div class="bg-gray-800 p-6 rounded-lg text-center hover:bg-gray-700 transition-all duration-300 group border border-gray-700 hover:border-primary-500/50">
+						<div class="mb-4 group-hover:scale-110 transition-transform duration-300">
+							<Icon name="simple-icons:codio" class="w-12 h-12 mx-auto text-primary-400" />
+						</div>
+						<h3 class="text-xl font-semibold mb-4 text-primary-400">Desarrollo FullStack</h3>
+						<p class="text-gray-300">
+							Desarrollo completo de aplicaciones web y móviles desde el frontend hasta el backend, 
+							incluyendo bases de datos y APIs REST.
+						</p>
+					</div>
+					<div class="bg-gray-800 p-6 rounded-lg text-center hover:bg-gray-700 transition-all duration-300 group border border-gray-700 hover:border-accent-500/50">
+						<div class="mb-4 group-hover:scale-110 transition-transform duration-300">
+							<Icon name="simple-icons:jenkins" class="w-12 h-12 mx-auto text-accent-400" />
+						</div>
+						<h3 class="text-xl font-semibold mb-4 text-accent-400">Automatización & DevOps</h3>
+						<p class="text-gray-300">
+							Especialista en automatización de procesos, scripting en Bash, Docker, Kubernetes 
+							y despliegue de aplicaciones en Linux.
+						</p>
+					</div>
+					<div class="bg-gray-800 p-6 rounded-lg text-center hover:bg-gray-700 transition-all duration-300 group border border-gray-700 hover:border-success-500/50">
+						<div class="mb-4 group-hover:scale-110 transition-transform duration-300">
+							<Icon name="simple-icons:tensorflow" class="w-12 h-12 mx-auto text-success-500" />
+						</div>
+						<h3 class="text-xl font-semibold mb-4 text-success-500">Machine Learning</h3>
+						<p class="text-gray-300">
+							Desarrollo de sistemas de IA y Machine Learning con Python, incluyendo Deep Learning 
+							y procesamiento de imágenes.
+						</p>
+					</div>
+					<div class="bg-gray-800 p-6 rounded-lg text-center hover:bg-gray-700 transition-all duration-300 group border border-gray-700 hover:border-primary-400/50">
+						<div class="mb-4 group-hover:scale-110 transition-transform duration-300">
+							<Icon name="simple-icons:numpy" class="w-12 h-12 mx-auto text-primary-300" />
+						</div>
+						<h3 class="text-xl font-semibold mb-4 text-primary-300">Ciencia de Datos</h3>
+						<p class="text-gray-300">
+							Análisis y automatización de datos con Python, Pandas, NumPy y visualización 
+							con bibliotecas como Matplotlib y Plotly.
+						</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Contacto Section -->
+		<section id="contacto" class="py-16 px-4 bg-gray-900/50">
+			<div class="max-w-4xl mx-auto text-center">
+				<h2 class="text-4xl font-bold mb-8 text-white">¿Trabajamos Juntos?</h2>
+				<p class="text-xl text-gray-300 mb-8">
+					Estoy disponible para nuevos proyectos y oportunidades. ¡Hablemos sobre tu idea!
+				</p>
+				<div class="flex flex-wrap justify-center gap-4">
+					<a 
+						href="/Martin_Mora_Ramirez_CV.pdf" 
+						download="CV-Martin-Mora-Ramirez.pdf"
+						class="px-6 py-3 bg-accent-500 hover:bg-accent-600 text-white rounded-lg transition-all duration-300 flex items-center gap-2 hover:scale-105"
+					>
+						📄 Descargar CV
+					</a>
+					<a 
+						href="mailto:martinmoraramirezdev@gmail.com" 
+						class="px-6 py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-lg transition-all duration-300 flex items-center gap-2 hover:scale-105" 
+						target="_blank" 
+						rel="noopener noreferrer"
+					>
+						<Icon name="simple-icons:gmail" class="w-5 h-5" />
+						Enviar Email
+					</a>
+					<a 
+						href="https://github.com/wirisoft" 
+						class="px-6 py-3 bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-all duration-300 flex items-center gap-2 hover:scale-105" 
+						target="_blank" 
+						rel="noopener noreferrer"
+					>
+						<Icon name="simple-icons:github" class="w-5 h-5" />
+						Ver GitHub
+					</a>
+					<a 
+						href="https://www.linkedin.com/in/martin-mora-ramirez-22731434a/" 
+						class="px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-lg transition-all duration-300 flex items-center gap-2 hover:scale-105" 
+						target="_blank" 
+						rel="noopener noreferrer"
+					>
+						<Icon name="simple-icons:linkedin" class="w-5 h-5" />
+						LinkedIn
+					</a>
+				</div>
+			</div>
+		</section>
+	</main>
 </Layout>

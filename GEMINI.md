@@ -1,0 +1,1 @@
+analiza todos los archivos de este proyecto, siempre responde en español, este proyecto es para crear mi portfolio e ir indexando todos los proyectos que he hecho 
